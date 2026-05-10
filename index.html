@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#1a1a1a" />
+<title>Horse Trial Trip · May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --bg-card: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-faint: #8a8a8a;
+    --line: #d8d2c4;
+    --line-soft: #ebe6da;
+    --accent: #8b2e2e;
+    --accent-soft: #c4a8a8;
+    --gold: #9c7c3c;
+    --warn: #b8862c;
+    --good: #4a6b3a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 242, 236, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topbar-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .topbar-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ============ TABS ============ */
+  .tabs {
+    position: sticky;
+    top: 51px;
+    z-index: 99;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 8px;
+    gap: 0;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto;
+    min-width: max-content;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    margin-top: 2px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  /* ============ PANELS ============ */
+  .panel {
+    display: none;
+    padding: 24px 18px 100px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .panel.active { display: block; }
+
+  /* ============ COVER ============ */
+  .cover {
+    text-align: center;
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* ============ STATS ROW ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--bg-card);
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ============ DAY HEADER ============ */
+  .day-head {
+    margin: 32px 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .day-head:first-child { margin-top: 0; }
+  .day-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .day-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 2px 0 0;
+  }
+  .day-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ============ MAP CARD ============ */
+  .map-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .map-frame {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border: none;
+    display: block;
+    background: var(--line-soft);
+  }
+  .map-info {
+    padding: 14px 16px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .map-info-text {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .map-link {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--accent-soft);
+    padding-bottom: 1px;
+  }
+
+  /* ============ STOP CARDS ============ */
+  .stops-list {
+    margin-bottom: 24px;
+  }
+  .stop-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .stop-row:hover { background: rgba(0,0,0,0.02); }
+  .stop-row:last-child { border-bottom: none; }
+  .stop-num {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    text-align: center;
+    width: 32px;
+  }
+  .stop-name {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 3px;
+  }
+  .stop-loc {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .stop-arrow {
+    color: var(--ink-faint);
+    font-size: 20px;
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  /* ============ LOGISTICS ============ */
+  .logistics {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .logistics h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .log-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13px;
+  }
+  .log-row:last-child { border: none; padding-bottom: 0; }
+  .log-row:first-child { padding-top: 0; }
+  .log-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .log-val { color: var(--ink); }
+
+  /* ============ HORSE CARD ============ */
+  .horse-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    scroll-margin-top: 100px;
+  }
+  .horse-head {
+    padding: 22px 22px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .horse-id {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .horse-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+  }
+  .horse-flag {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .flag-day1 { background: #ebe2d4; color: #6b4f1f; }
+  .flag-day2 { background: #e2d8e8; color: #5d3d6b; }
+  .flag-day3 { background: #d8e2db; color: #2c5238; }
+  .flag-tbd { background: #ebe2e2; color: #8b3838; }
+
+  .horse-name {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .horse-loc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+  }
+
+  /* ============ VIDEO ============ */
+  .horse-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    display: block;
+  }
+  .video-empty {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--ink-faint);
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .video-empty svg { opacity: 0.4; }
+
+  /* ============ HORSE BODY ============ */
+  .horse-body { padding: 20px 22px; }
+
+  .horse-section {
+    margin-bottom: 20px;
+  }
+  .horse-section:last-child { margin-bottom: 0; }
+  .horse-section h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .horse-section p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 6px 14px;
+    font-size: 13px;
+  }
+  .data-grid dt {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+  .data-grid dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* Result table */
+  .results-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+    font-family: var(--mono);
+  }
+  .results-table th {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+    color: var(--ink-faint);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .results-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+  }
+  .results-table tr:last-child td { border-bottom: none; }
+  .res-good { color: var(--good); font-weight: 500; }
+  .res-warn { color: var(--warn); }
+
+  /* Tags */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    background: var(--line-soft);
+    color: var(--ink-soft);
+  }
+  .tag-good { background: #e0e8d8; color: #3a5025; }
+  .tag-warn { background: #f0e2c8; color: #7a5a1c; }
+  .tag-flag { background: #f0d8d8; color: #7a2828; }
+
+  /* Questions list */
+  .q-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .q-list li {
+    margin-bottom: 6px;
+  }
+  .q-list li::marker { color: var(--accent); font-weight: 600; }
+
+  /* Read box */
+  .read-box {
+    background: #f9f5ed;
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .read-box strong { color: var(--ink); }
+
+  /* Flag callout */
+  .flag-box {
+    background: #f7e8e8;
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 10px;
+  }
+  .flag-box strong { color: var(--accent); }
+
+  .gap-box {
+    background: #fbf5e6;
+    border: 1px dashed var(--gold);
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .gap-box strong { color: var(--warn); display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; }
+
+  /* Score grid */
+  .score-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px;
+  }
+  .score-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .score-row:last-child { border: none; }
+  .score-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .score-name small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+  .star {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--line);
+    font-size: 13px;
+    line-height: 1;
+    padding: 0;
+    transition: all 0.1s;
+  }
+  .star.on {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .score-note {
+    width: 100%;
+    margin-top: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    resize: vertical;
+    min-height: 32px;
+  }
+  .score-note:focus { outline: none; border-color: var(--accent-soft); }
+
+  .save-bar {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: center;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+
+  /* Hint card */
+  .hint-card {
+    background: linear-gradient(180deg, #f9f5ed 0%, #f3ecda 100%);
+    border: 1px solid #ebe2c8;
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .hint-card h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  .hint-card p { margin: 0 0 6px; }
+  .hint-card p:last-child { margin: 0; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px 18px;
+    color: var(--ink-faint);
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .footer em { font-family: var(--serif); font-size: 13px; font-style: italic; letter-spacing: 0; }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel.active > * {
+    animation: fadeUp 0.4s ease-out backwards;
+  }
+  .panel.active > *:nth-child(1) { animation-delay: 0s; }
+  .panel.active > *:nth-child(2) { animation-delay: 0.05s; }
+  .panel.active > *:nth-child(3) { animation-delay: 0.1s; }
+  .panel.active > *:nth-child(4) { animation-delay: 0.15s; }
+  .panel.active > *:nth-child(5) { animation-delay: 0.2s; }
+
+  /* Larger screens */
+  @media (min-width: 720px) {
+    body { font-size: 16px; }
+    .cover h1 { font-size: 52px; }
+    .horse-name { font-size: 36px; }
+    .panel { padding: 32px 32px 100px; }
+  }
+
+  /* Print */
+  @media print {
+    .topbar, .tabs, .video-empty, .map-card, .save-bar { display: none !important; }
+    .panel { display: block !important; padding: 0; }
+    .horse-video { display: none; }
+    .horse-card { page-break-inside: avoid; border: 1px solid #ccc; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-title">Horse Trial Trip</div>
+  <div class="topbar-meta">v1 · 10 May 26</div>
+</header>
+
+<!-- ============ TABS ============ -->
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-panel="overview">Overview<small>start</small></button>
+  <button class="tab" data-panel="day1">Day 1<small>Germany</small></button>
+  <button class="tab" data-panel="day2">Day 2<small>Italy</small></button>
+  <button class="tab" data-panel="day3">Day 3<small>Netherlands</small></button>
+  <button class="tab" data-panel="horses">Horses<small>7</small></button>
+  <button class="tab" data-panel="scorecard">Scorecard<small>live</small></button>
+  <button class="tab" data-panel="notes">Notes<small>edits</small></button>
+</nav>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel active" id="overview">
+  <div class="cover">
+    <div class="cover-eyebrow">May 2026 · Three Countries · Seven Horses</div>
+    <h1>Horses for <em>Ayah</em></h1>
+    <div class="cover-sub">Show jumping prospects across Germany, Italy, and the Netherlands. Each horse profile includes video, competition record, and questions for the seller. Tap a day to see the route.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">Days</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-lbl">Horses</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">Countries</div>
+    </div>
+  </div>
+
+  <div class="hint-card">
+    <h4>How to use this</h4>
+    <p>Three days, one country each. Open the day tab to see the optimized route and all the horses in sequence. Open the <strong>Horses</strong> tab to browse every horse profile in one scroll. Use <strong>Scorecard</strong> at each visit to capture your impressions in real time — your scores save automatically to this device.</p>
+    <p style="margin-top:8px;">Travel dates and flights to be added once locked. Some horse details still pending — flagged in yellow boxes throughout.</p>
+  </div>
+
+  <h3 style="font-family:var(--serif); font-size:24px; font-weight:500; margin:32px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line);">The Itinerary</h3>
+
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day One</div>
+      <h2 class="day-title">Germany — Ruhr & Sauerland</h2>
+    </div>
+    <div class="day-meta">3 stops<br>Düsseldorf in</div>
+  </div>
+  <div class="stops-list">
+    <a href="#h-drogo" class="stop-row" data-jump="horses">
+      <div class="stop-num">01</div>
+      <div>
+        <div class="stop-name">Drogo M-T</div>
+        <div class="stop-loc">Wuppertal · 30 min from DUS</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+    <a href="#h-dacantos" class="stop-row" data-jump="horses">
+      <div class="stop-num">02</div>
+      <div>
+        <div class="stop-name">Dacantos Daylight</div>
+        <div class="stop-loc">Essen · 30 min from DUS · w/ Waseem</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+    <a href="#h-chaconlina" class="stop-row" data-jump="horses">
+      <div class="stop-num">03</div>
+      <div>
+        <div class="stop-name">Chaconlina</div>
+        <div class="stop-loc">Sundern · 75 min east</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day Two</div>
+      <h2 class="day-title">Italy — Lombardy</h2>
+    </div>
+    <div class="day-meta">2 stops<br>Milan area</div>
+  </div>
+  <div class="stops-list">
+    <a href="#h-bailerys" class="stop-row" data-jump="horses">
+      <div class="stop-num">04</div>
+      <div>
+        <div class="stop-name">Bailerys FZ</div>
+        <div class="stop-loc">Bergamo region</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+    <a href="#h-kalvary" class="stop-row" data-jump="horses">
+      <div class="stop-num">05</div>
+      <div>
+        <div class="stop-name">Kalvary</div>
+        <div class="stop-loc">Near Milan</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day Three</div>
+      <h2 class="day-title">Netherlands</h2>
+    </div>
+    <div class="day-meta">2 stops<br>Borne → Harderwijk</div>
+  </div>
+  <div class="stops-list">
+    <a href="#h-charimo" class="stop-row" data-jump="horses">
+      <div class="stop-num">06</div>
+      <div>
+        <div class="stop-name">Charimo</div>
+        <div class="stop-loc">Borne · East NL</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+    <a href="#h-jericho" class="stop-row" data-jump="horses">
+      <div class="stop-num">07</div>
+      <div>
+        <div class="stop-name">Jericho S</div>
+        <div class="stop-loc">Harderwijk · Central NL</div>
+      </div>
+      <div class="stop-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="gap-box" style="margin-top:24px;">
+    <strong>Open Items</strong>
+    Correct FEI ID for Jericho S (seller says 12 yo — public DBs need confirming) · Travel dates → flight bookings · Hotel selection per night · Ayah's profile (current jumping height + 12-24mo goal)
+  </div>
+</section>
+
+<!-- ============ DAY 1 ============ -->
+<section class="panel" id="day1">
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day One</div>
+      <h2 class="day-title">Germany</h2>
+    </div>
+    <div class="day-meta">Ruhr · Sauerland<br>3 horses</div>
+  </div>
+
+  <div class="map-card">
+    <iframe class="map-frame" src="https://www.google.com/maps/d/embed?mid=1placeholder&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-info">
+      <div class="map-info-text">Wuppertal → Essen → Sundern</div>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Wuppertal,+Germany/51.4780464,7.0049462/Sundern+(Sauerland),+Germany">Open in Maps →</a>
+    </div>
+  </div>
+
+  <div class="logistics">
+    <h4>Travel</h4>
+    <div class="log-row"><div class="log-label">Fly in</div><div class="log-val">DXB → DUS (Düsseldorf), Emirates EK 55/57 daily, ~7h</div></div>
+    <div class="log-row"><div class="log-label">Drive</div><div class="log-val">DUS → Wuppertal 30 min · Wuppertal → Essen 30 min · Essen → Sundern 75 min</div></div>
+    <div class="log-row"><div class="log-label">Total</div><div class="log-val">~140 km of driving across the day</div></div>
+    <div class="log-row"><div class="log-label">Onward</div><div class="log-val">DUS → MXP/BGY (Milan) for Day 2 · evening flight</div></div>
+    <div class="log-row"><div class="log-label">Stay</div><div class="log-val">Düsseldorf city center recommended (Breidenbacher Hof / Steigenberger)</div></div>
+  </div>
+
+  <div class="logistics">
+    <h4>Suggested running order</h4>
+    <div class="log-row"><div class="log-label">Morning</div><div class="log-val">Land DUS, breakfast, drive to <strong>Drogo M-T</strong> in Wuppertal</div></div>
+    <div class="log-row"><div class="log-label">Midday</div><div class="log-val"><strong>Dacantos Daylight</strong> in Essen (with Waseem), lunch nearby</div></div>
+    <div class="log-row"><div class="log-label">Afternoon</div><div class="log-val">Drive to Sundern, ride <strong>Chaconlina</strong></div></div>
+    <div class="log-row"><div class="log-label">Evening</div><div class="log-val">Return to DUS, fly to Milan</div></div>
+  </div>
+
+  <div class="hint-card">
+    <h4>Why this order</h4>
+    <p>Drogo M-T (Wuppertal) and Dacantos Daylight (Essen) are both ~30 minutes from DUS and only 25 minutes apart — natural pairing. Chaconlina sits 75 minutes east in the Sauerland, so it's the longest leg and best done last to avoid double-backing.</p>
+  </div>
+
+  <p style="margin-top:24px; text-align:center; font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.08em;">SEE FULL HORSE PROFILES IN THE HORSES TAB</p>
+</section>
+
+<!-- ============ DAY 2 ============ -->
+<section class="panel" id="day2">
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day Two</div>
+      <h2 class="day-title">Italy</h2>
+    </div>
+    <div class="day-meta">Lombardy<br>2 horses</div>
+  </div>
+
+  <div class="map-card">
+    <iframe class="map-frame" src="https://www.google.com/maps?q=Bergamo+Italy&output=embed" loading="lazy"></iframe>
+    <div class="map-info">
+      <div class="map-info-text">Bergamo region → Milan</div>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Bergamo,+Italy">Open in Maps →</a>
+    </div>
+  </div>
+
+  <div class="logistics">
+    <h4>Travel</h4>
+    <div class="log-row"><div class="log-label">Fly in</div><div class="log-val">DUS → MXP (Malpensa) or BGY (Bergamo) — both within 1h drive of stops</div></div>
+    <div class="log-row"><div class="log-label">Drive</div><div class="log-val">Both stops in Lombardy, likely &lt;1 hour apart</div></div>
+    <div class="log-row"><div class="log-label">Onward</div><div class="log-val">MXP → AMS or BRU for Day 3, depending on Day 3 starting point</div></div>
+    <div class="log-row"><div class="log-label">Stay</div><div class="log-val">Milan or Bergamo · Park Hyatt Milan or Excelsior Gallia near Centrale</div></div>
+  </div>
+
+  <div class="hint-card">
+    <h4>Why this is the easy day</h4>
+    <p>Both horses are in Lombardy — the lowest geographic spread of any of the three days. Half-day of viewings + half-day of margin. Good lunch stop in Bergamo's Città Alta (medieval upper town) between viewings if timing permits.</p>
+  </div>
+
+  <p style="margin-top:24px; text-align:center; font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.08em;">EXACT LOCATIONS FROM SELLERS NEEDED TO LOCK ROUTE</p>
+</section>
+
+<!-- ============ DAY 3 ============ -->
+<section class="panel" id="day3">
+  <div class="day-head">
+    <div>
+      <div class="day-num">Day Three</div>
+      <h2 class="day-title">Netherlands</h2>
+    </div>
+    <div class="day-meta">East NL<br>2 horses</div>
+  </div>
+
+  <div class="map-card">
+    <iframe class="map-frame" src="https://www.google.com/maps/dir/Borne,+Netherlands/Harderwijk,+Netherlands/data=!4m2!4m1!3e0?output=embed" loading="lazy"></iframe>
+    <div class="map-info">
+      <div class="map-info-text">Borne → Harderwijk</div>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Borne,+Netherlands/Harderwijk,+Netherlands">Open in Maps →</a>
+    </div>
+  </div>
+
+  <div class="logistics">
+    <h4>Travel</h4>
+    <div class="log-row"><div class="log-label">Fly in</div><div class="log-val">MXP → AMS or DUS · either works for the Borne start</div></div>
+    <div class="log-row"><div class="log-label">Drive</div><div class="log-val">Borne → Harderwijk 1h15</div></div>
+    <div class="log-row"><div class="log-label">Total</div><div class="log-val">~85 km — the lightest day</div></div>
+    <div class="log-row"><div class="log-label">Fly out</div><div class="log-val">AMS → DXB direct on EK 149/150 · Harderwijk → AMS ~1 hour</div></div>
+    <div class="log-row"><div class="log-label">Stay</div><div class="log-val">If overnight needed: Amsterdam city center or Schiphol airport hotel</div></div>
+  </div>
+
+  <div class="logistics">
+    <h4>Suggested running order</h4>
+    <div class="log-row"><div class="log-label">Morning</div><div class="log-val">Land AMS or DUS, drive east to <strong>Charimo</strong> (Borne)</div></div>
+    <div class="log-row"><div class="log-label">Afternoon</div><div class="log-val"><strong>Jericho S</strong> in Harderwijk · lunch en route</div></div>
+    <div class="log-row"><div class="log-label">Evening</div><div class="log-val">Drive to AMS for evening flight to DXB</div></div>
+  </div>
+
+  <div class="hint-card">
+    <h4>The lightest day of the trip</h4>
+    <p>Two horses, ~85 km of total driving, and AMS as a clean fly-out point. Plenty of margin for unhurried viewings or to extend either visit if a horse warrants it.</p>
+  </div>
+</section>
+
+<!-- ============ HORSES ============ -->
+<section class="panel" id="horses">
+  <div class="cover" style="text-align:left; padding:0 0 24px; border-bottom:none;">
+    <div class="cover-eyebrow">Horse Profiles</div>
+    <h1 style="font-size:32px;">Seven Horses</h1>
+    <div class="cover-sub" style="margin-left:0;">Each profile combines the seller's video with public records (FEI, Horsetelex, KNHS, FN, equiresults) plus my read on the horse and questions to ask in the saddle ring.</div>
+  </div>
+
+  <!-- HORSE 1: DROGO M-T -->
+  <article class="horse-card" id="h-drogo">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 01</span>
+        <span class="horse-flag flag-day1">Day 1 · Germany</span>
+      </div>
+      <h2 class="horse-name">Drogo M-T</h2>
+      <div class="horse-loc">Wuppertal · Zangersheide gelding · 9 yo</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_01_drogo.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Breed</dt><dd>Zangersheide riding horse</dd>
+          <dt>Sex / Age</dt><dd>Gelding · born 1 Jan 2017 (9)</dd>
+          <dt>Sire</dt><dd>Dominator 2000 Z (Diamant de Sémilly × Cassini I)</dd>
+          <dt>Dam</dt><dd>Aber Hallo (by Arpeggio)</dd>
+          <dt>UELN</dt><dd>056015Z55525617</dd>
+          <dt>Breeder</dt><dd>Dorothea Maas-Timpert</dd>
+          <dt>Source</dt><dd><a href="https://www.rimondo.com/en/horse-details/1750204/drogo-m-t" target="_blank" style="color:var(--accent);">Rimondo profile</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Top GP sire</span>
+          <span class="tag tag-good">Solid placings</span>
+          <span class="tag tag-warn">No 1.45m yet</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>FN Placings Record (Germany)</h4>
+        <table class="results-table">
+          <thead><tr><th>Class</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th+</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>1.40m S*</td><td>—</td><td>—</td><td>—</td><td class="res-good">2</td><td>1</td><td>3</td><td><strong>6</strong></td></tr>
+            <tr><td>1.35m S*</td><td>—</td><td class="res-good">2</td><td>—</td><td>1</td><td>1</td><td>3</td><td><strong>7</strong></td></tr>
+            <tr><td>1.25m M**</td><td class="res-good">1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>2</td><td><strong>3</strong></td></tr>
+            <tr><td>1.15m M*</td><td>—</td><td>1</td><td>—</td><td>1</td><td>—</td><td>2</td><td><strong>4</strong></td></tr>
+            <tr><td>SPFM</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>2</td><td><strong>3</strong></td></tr>
+            <tr><td>SPFL</td><td>—</td><td>—</td><td>1</td><td>1</td><td>—</td><td>2</td><td><strong>4</strong></td></tr>
+            <tr><td>SPFA</td><td>—</td><td>1</td><td>3</td><td>1</td><td>—</td><td>6</td><td><strong>11</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px; font-size:12px; color:var(--ink-faint);"><strong>38 total placings</strong> across all heights — built up classically through the German pyramid.</p>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          Textbook German young-horse production through Dominator 2000 Z bloodlines — one of the world's hottest GP sires. <strong>Six placings at 1.40m</strong> with two fourths is real evidence of competing at that height, not just jumping a course. Classical SPFA → SPFL → SPFM → 1.15m → 1.25m → 1.35m → 1.40m progression with no skipped steps. Profile fits a step-up amateur/junior horse: enough scope for 1.30–1.35m daily, possibly more. The lack of any 1.45m+ rounds at age 9 is the question — is it producer caution, or is it the ceiling?
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li>Who has been riding him in competition — pro, junior, or amateur?</li>
+          <li>Has he ever jumped 1.45m+ in training, even once? What was the feeling?</li>
+          <li>Why now, given the consistent placings record?</li>
+          <li>Vet history, X-rays, insurance status</li>
+          <li>Asking price</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 2: CHACONLINA -->
+  <article class="horse-card" id="h-chaconlina">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 02</span>
+        <span class="horse-flag flag-day1">Day 1 · Germany</span>
+      </div>
+      <h2 class="horse-name">Chaconlina</h2>
+      <div class="horse-loc">Sundern (Sauerland)</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_02_chaconlina.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Sire × DS</dt><dd>Chacoon Blue × Clinton</dd>
+          <dt>Likely age</dt><dd>Young (Youngster classes in 2025)</dd>
+          <dt>Source</dt><dd><a href="https://www.horsetelexresults.fr/rankings/2005539" target="_blank" style="color:var(--accent);">Horsetelex Results</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Active campaigner</span>
+          <span class="tag tag-good">Showing 1.40m</span>
+          <span class="tag tag-warn">Aug–Dec gap</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Recent Results · Horsetelex</h4>
+        <table class="results-table">
+          <thead><tr><th>Date</th><th>Show</th><th>Ht</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>11 Jan 26</td><td>Neustadt Dosse</td><td>1.40m</td><td class="res-warn">4</td></tr>
+            <tr><td>10 Jan 26</td><td>Neustadt Dosse</td><td>1.35m</td><td>16</td></tr>
+            <tr><td>9 Jan 26</td><td>Neustadt Dosse</td><td>1.35m</td><td>5</td></tr>
+            <tr><td>13 Dec 25</td><td>Riesenbeck Final</td><td>1.35m</td><td class="res-warn">4</td></tr>
+            <tr><td>12 Dec 25</td><td>Riesenbeck</td><td>1.30m</td><td>12</td></tr>
+            <tr><td>17 Aug 25</td><td>Dobrock</td><td>1.40m</td><td>12</td></tr>
+            <tr><td>6 Jul 25</td><td>Estetal Youngster</td><td>1.40m</td><td class="res-warn">4</td></tr>
+            <tr><td>29 Jun 25</td><td>Wunstorf</td><td>1.40m</td><td>8</td></tr>
+            <tr><td>16 Jun 25</td><td>Bargstedt</td><td>1.40m</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          Active campaigner — 9 outings in 7 months, regularly at 1.40m with several 4-fault rounds. The "Youngster" tag at Estetal in July suggests this is a genuinely young horse with the height already in scope. Mid-Aug to mid-Dec gap is worth investigating. Continuing into 2026 at Neustadt Dosse shows the horse is still being campaigned, not parked for sale.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li>Year of birth and full FEI passport name</li>
+          <li>Reason for the Aug–Dec 2025 gap</li>
+          <li>Is this an amateur-friendly horse or does it need a strong rider?</li>
+          <li>Vet history / X-rays available?</li>
+          <li>Asking price</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 3: DACANTOS DAYLIGHT -->
+  <article class="horse-card" id="h-dacantos">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 03</span>
+        <span class="horse-flag flag-day1">Day 1 · Germany</span>
+      </div>
+      <h2 class="horse-name">Dacantos Daylight</h2>
+      <div class="horse-loc">Essen · Westphalian mare · 8 yo · with Waseem</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_03_waseem.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Breed / Sex</dt><dd>Westphalian mare · dark brown</dd>
+          <dt>Born</dt><dd>1 Jan 2018 (8)</dd>
+          <dt>Sire</dt><dd><strong>Dacantos</strong> (Dallas VDL × Cantos)</dd>
+          <dt>Dam</dt><dd>Daydream 121 (by Diacasall)</dd>
+          <dt>FEI ID</dt><dd>108MX04</dd>
+          <dt>UELN</dt><dd>276441411015518</dd>
+          <dt>National ID</dt><dd>DE 441411015518</dd>
+          <dt>Discipline</dt><dd>Showjumping (also dressage-eligible)</dd>
+          <dt>Listed rider</dt><dd>Lea Ercken</dd>
+          <dt>Vendor</dt><dd>Jennifer Wiebelhaus</dd>
+          <dt>Asking</dt><dd>Price on request</dd>
+          <dt>Source</dt><dd><a href="https://www.rimondo.com/en/horse-details/1957382/dacantos-daylight" target="_blank" style="color:var(--accent);">Rimondo · 24 videos</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Premium sire</span>
+          <span class="tag tag-good">FEI registered</span>
+          <span class="tag tag-good">RPI Jumping 71</span>
+          <span class="tag tag-warn">Limited public results</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>The Sire — Why This Matters</h4>
+        <div class="read-box">
+          <strong>Dacantos</strong> (Dallas VDL Z × Cantos, KWPN approved 2013) is a serious sire. Sold at Holger Hetzel's auction for <strong>€950,000</strong> to Poden Farms (UK), competed at <strong>1.60m CSI5* with Lorenzo De Luca</strong>. Champion stallion at his Vechta licensing in 2015. His progeny includes 1.50m and 1.60m horses already in the ring. This is top-end commercial breeding, not a pedigree of convenience.
+          <br><br>
+          The damsire <strong>Diacasall</strong> (a Diarado son) adds Holsteiner scope. So you have <strong>Dallas VDL × Cantos × Diarado × Cassini I</strong> — that's four serious jumping stallions in the first three generations. Pedigree is unimpeachable.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Performance Indicators (Rimondo)</h4>
+        <dl class="data-grid">
+          <dt>RPI Jumping</dt><dd><strong>71</strong> (Rimondo Performance Index)</dd>
+          <dt>RPI Dressage</dt><dd>58</dd>
+          <dt>Profile views</dt><dd>477 (low — fresh on the market)</dd>
+          <dt>Last data</dt><dd>21 Feb 2026 (recent updates)</dd>
+        </dl>
+        <p style="margin-top:10px; font-size:12px; color:var(--ink-faint);">
+          Detailed competition placings are paywalled on Rimondo (Pro tier). Horsetelex Results only indexes FEI 1.30m+ jumping — and a search returns no entry for her, so her FEI record (if any) is below 1.30m. <strong>This is the gap to fill in person from Wiebelhaus / Lea Ercken.</strong>
+        </p>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          <strong>Top-shelf breeding, fresh on the market, profile incomplete in public databases.</strong> An 8-year-old mare by Dacantos with a Diarado-line damsire is exactly the kind of horse that sits at the higher end of the market. The fact that she's marketed as <em>both</em> jumping and dressage suggests rideability and trainability are her selling points — important for a young rider's horse. Two interpretations of the limited public record:
+          <br><br>
+          <strong>(a)</strong> Genuine prospect being kept fresh — she's been kept off the heavy show circuit deliberately to preserve her, with the bulk of work in training. This is consistent with Wiebelhaus selling fresh prospects.
+          <br><br>
+          <strong>(b)</strong> She has been competing only at lower national levels (below 1.30m) where data isn't well-indexed publicly — which is also fine if she's being positioned as an amateur step-up.
+          <br><br>
+          The video tells you which. And as a mare with this pedigree, breeding value adds a price floor on the back end — like Kalvary, the asking price will reflect both sport and breeding.
+        </div>
+        <div class="flag-box">
+          <strong>The seller-side homework</strong>: Jennifer Wiebelhaus is the listed vendor, and Lea Ercken is the rider on Rimondo. Worth understanding the relationship — is Waseem brokering, partnering, or buying-then-reselling? That affects the price you should expect.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li><strong>Full competition record</strong> — every start, every height, every placing (the gap in public data is the biggest open item)</li>
+          <li>Highest height jumped to date in competition vs. in training</li>
+          <li>Why dual-discipline tagging (jumping + dressage)? Is she actually being ridden in both?</li>
+          <li>Who is Lea Ercken in relation to the horse — owner, rider, employee?</li>
+          <li>What's Waseem's role — broker, partner, or owner?</li>
+          <li>Has she been bred? Frozen embryos? Reproductive vet status</li>
+          <li>Vet history, X-rays, PPE</li>
+          <li>Asking price — and how much is "horse" vs "breeding rights"</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 7: BAILERYS FZ — Day 2 -->
+  <article class="horse-card" id="h-bailerys">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 04</span>
+        <span class="horse-flag flag-day2">Day 2 · Italy</span>
+      </div>
+      <h2 class="horse-name">Bailerys FZ</h2>
+      <div class="horse-loc">Bergamo region · 8 yo</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_07_bailerys.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Age</dt><dd>8 yo</dd>
+          <dt>Producer</dt><dd>Aldo Croce (professional)</dd>
+          <dt>Catch rider</dt><dd>Sofia Occhini (low classes)</dd>
+          <dt>Source</dt><dd><a href="https://equiresults.com/horse/141630/results" target="_blank" style="color:var(--accent);">equiresults · 7 pages of results</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">FISE federation-tagged</span>
+          <span class="tag tag-good">1.30m placings</span>
+          <span class="tag tag-flag">Inflection Sep 2025</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Career Arc — The Important Read</h4>
+        <table class="results-table">
+          <thead><tr><th>Period</th><th>Activity</th></tr></thead>
+          <tbody>
+            <tr><td>Nov 2024</td><td class="res-good">1st — 6yo two-phases at Vermezzo</td></tr>
+            <tr><td>Jan 2025</td><td>C130 with 4 faults · Aldo Croce</td></tr>
+            <tr><td>Feb-Mar 25</td><td>Italian federation viewing weekends</td></tr>
+            <tr><td>9 Mar 25</td><td class="res-good">4th, clear · CSI3* C130 *Qualif</td></tr>
+            <tr><td>Apr-May 25</td><td>6yo training rounds, mostly F.C.</td></tr>
+            <tr><td>Sep 25 →</td><td class="res-warn">Shift to LB80/B90 with Sofia Occhini</td></tr>
+            <tr><td>Oct-Dec 25</td><td>Multiple 1st-6th places at 0.80–0.90m</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          <strong>Age correction shifts the picture meaningfully.</strong> The 2024–early 2025 placings I previously read as "6yo classes" were actually the horse aged 7. The autumn 2025 step-back to LB80/B90 happened at age 7-going-on-8, not at 6. This is a different story: not a young horse's stalled development, but a producer giving a 7-year-old a quiet autumn before bringing her back to height in 2026. <strong>Less alarming, more normal.</strong>
+          <br><br>
+          What stays the same: produced by a real professional (Aldo Croce), Italian federation flagged her in early 2025 as a young-horse prospect, has placings at 1.30m. The questions remain — but now the autumn-2025 inflection looks like sales prep with the prospective rider, not a red flag.
+        </div>
+        <div class="flag-box">
+          <strong>Still worth asking</strong>: who is Sofia Occhini, and what's the height plan for 2026? At 8, the horse should be moving up, not staying at 0.90m.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li>Who is Sofia Occhini in relation to this horse?</li>
+          <li>Has Bailerys jumped clear at 1.30m more than once with Croce?</li>
+          <li>What's the height plan for 2026? At 8 she should be coming back to 1.30m+</li>
+          <li>Full pedigree (sire/dam) — not on equiresults</li>
+          <li>Vet history, full PPE</li>
+          <li>Asking price — and how it compares to earlier offers if any</li>
+          <li>Croce's honest read on this horse's ceiling in 2-3 years</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 9: KALVARY -->
+  <article class="horse-card" id="h-kalvary">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 05</span>
+        <span class="horse-flag flag-day2">Day 2 · Italy</span>
+      </div>
+      <h2 class="horse-name">Kalvary</h2>
+      <div class="horse-loc">Near Milan · Holsteiner Elite mare · 9 yo</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_09_kalvary.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Passport name</dt><dd>Karlina BS</dd>
+          <dt>Sport name</dt><dd>Kalvary</dd>
+          <dt>Breed / Sex</dt><dd>Holsteiner mare · born 2017 (9)</dd>
+          <dt>Status</dt><dd><strong>Elitestute</strong> (Holstein Elite Mare)</dd>
+          <dt>Sire</dt><dd>Constanzenhof's Barcley</dd>
+          <dt>Damsire</dt><dd>Carpaccio · HorseTelex damline #2</dd>
+          <dt>Last DE rider</dt><dd>Sabrina Mertens</dd>
+          <dt>Source</dt><dd><a href="https://www.rimondo.com/de/horse-details/1666352/kalvary" target="_blank" style="color:var(--accent);">Rimondo</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Elite mare</span>
+          <span class="tag tag-good">Strong damline</span>
+          <span class="tag tag-warn">Limited public record</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          Holstein Elitestute is a real designation — earned through breeding-value tests, conformation, and own/offspring performance. Constanzenhof's Barcley × Carpaccio is a textbook Holstein jumping cross. Half-siblings by Atlantic VDL, Quo Vados I, and Lordanos suggest a damline breeders have invested in repeatedly. <strong>Different proposition from the others</strong>: 9yo mares with breeding value carry both sport price and breeding price — an asset, but pricing gets complicated.
+        </div>
+        <div class="flag-box">
+          <strong>Limited public record</strong> — Rimondo competition data is paywalled, FEI search returned nothing under either name. Either she's been campaigned only at lower-height national level, or she's spent significant time in breeding. Need full performance log from the seller.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li>Full performance record under both names (Karlina BS in DE, Kalvary in IT)</li>
+          <li>Highest height shown to date</li>
+          <li>Has she been bred? Foals or embryos? Frozen?</li>
+          <li>Vet status, particularly reproductive (if she hasn't bred)</li>
+          <li>Why selling a 9yo Elitestute? — there's a story</li>
+          <li>Price split: how much sport, how much breeding rights</li>
+          <li>Italian rider since the move — any FISE results?</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 6: CHARIMO -->
+  <article class="horse-card" id="h-charimo">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 06</span>
+        <span class="horse-flag flag-day3">Day 3 · Netherlands</span>
+      </div>
+      <h2 class="horse-name">Charimo</h2>
+      <div class="horse-loc">Borne (Overijssel) · 9 yo · Westfalen-bred</div>
+    </div>
+    <div class="video-empty">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="6 4 18 12 6 20 6 4"/></svg>
+      Video pending
+    </div>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>Levensnummer</dt><dd>208333DW1703199</dd>
+          <dt>Birth</dt><dd>Westfalen, Germany · 2017</dd>
+          <dt>Highest class</dt><dd>1.30m (KNHS Klasse)</dd>
+          <dt>Highest stand</dt><dd>1.30 + 40 points</dd>
+          <dt>Last start</dt><dd class="res-good">28 Apr 2026 — 1st place</dd>
+          <dt>Source</dt><dd>KNHS performance report (PDF)</dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Strongest record</span>
+          <span class="tag tag-good">Currently winning</span>
+          <span class="tag tag-warn">Jun 2024 setback</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Recent Form (12 months)</h4>
+        <table class="results-table">
+          <thead><tr><th>Date</th><th>Class</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>28 Apr 26</td><td>1.30m two-phase</td><td class="res-good">1st</td></tr>
+            <tr><td>28 Apr 26</td><td>1.30m classic</td><td>25th, 8 faults</td></tr>
+            <tr><td>4 Apr 26</td><td>1.30m two-phase</td><td class="res-good">1st</td></tr>
+            <tr><td>3 Mar 26</td><td>1.30m</td><td>42nd, 8 faults</td></tr>
+            <tr><td>2 Feb 26</td><td>1.30m classic</td><td class="res-good">2nd</td></tr>
+            <tr><td>Jan 26</td><td>Regional Champ.</td><td>27th, 42nd · 4 faults</td></tr>
+            <tr><td>Dec 25</td><td>1.30m two-phase</td><td class="res-good">3rd</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          By far the deepest 1.30m record on the list. <strong>Multiple 1st-3rd places at 1.30m in the last 5 months</strong>, last start was a win 12 days ago. Built up classically through KNHS young horse classes (Hartog Trophy, 5yo, 6yo) with no skipped steps. Brief CSI4*/CSI1* exposure in 2023 means he's seen a real showground. <strong>Two open questions</strong>: why did Jun 2024 look rough (recovered cleanly by Sep), and is 1.30m the ceiling or the rider's preferred level?
+        </div>
+        <div class="flag-box">
+          <strong>June 2024 pattern</strong>: 11/14/15-fault rounds, "Ja" entries in HC column, then weeks of HC schooling at 1.10m before climbing back. Fully recovered by Sep, but worth understanding what triggered it.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li>What happened around June 2024?</li>
+          <li>Is 1.30m the rider's preferred height or the horse's ceiling?</li>
+          <li>Has he ever jumped 1.35m+ in training?</li>
+          <li>Vet history</li>
+          <li>Asking price</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 5: JERICHO S -->
+  <article class="horse-card" id="h-jericho">
+    <div class="horse-head">
+      <div class="horse-id">
+        <span class="horse-num">No. 07</span>
+        <span class="horse-flag flag-day3">Day 3 · Netherlands</span>
+      </div>
+      <h2 class="horse-name">Jericho-S</h2>
+      <div class="horse-loc">Harderwijk · KWPN gelding · 12 yo</div>
+    </div>
+    <video class="horse-video" controls preload="metadata" playsinline>
+      <source src="videos/horse_05_jericho.mp4" type="video/mp4">
+    </video>
+    <div class="horse-body">
+      <div class="horse-section">
+        <h4>At a Glance</h4>
+        <dl class="data-grid">
+          <dt>FEI ID</dt><dd>107UG86</dd>
+          <dt>UELN</dt><dd>528003201404098</dd>
+          <dt>Breed / Sex</dt><dd>KWPN <strong>gelding</strong> · Bay</dd>
+          <dt>Born</dt><dd>28 March 2014 (12)</dd>
+          <dt>Sire</dt><dd><strong>Toulon</strong> (BWP · Heartbreaker × Jokinal de Bornival)</dd>
+          <dt>Dam</dt><dd>Babella-S</dd>
+          <dt>Damsire</dt><dd><strong>Verdi TN</strong> (KWPN · Quidam de Revel × Landgraf I)</dd>
+          <dt>Mareline</dt><dd>Holstein 890</dd>
+          <dt>Place of birth</dt><dd>Netherlands</dd>
+          <dt>Int'l prize money</dt><dd>€11,369 (Hippomundo)</dd>
+          <dt>Source</dt><dd><a href="https://www.hippomundo.com/en/pedigree/performance/1055112-jericho-s" target="_blank" style="color:var(--accent);">Hippomundo</a> · <a href="https://www.fei.org/horse/107UG86" target="_blank" style="color:var(--accent);">FEI</a></dd>
+        </dl>
+        <div class="tag-row">
+          <span class="tag tag-good">Toulon × Verdi cross</span>
+          <span class="tag tag-good">12 yo — sport prime</span>
+          <span class="tag tag-good">Holstein 890 mareline</span>
+          <span class="tag tag-warn">Modest prize money</span>
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Pedigree — Why This Is Strong</h4>
+        <div class="read-box">
+          <strong>Toulon × Verdi TN is a textbook upper-tier showjumping cross.</strong>
+          <br><br>
+          <strong>Toulon</strong> (Heartbreaker × Jokinal de Bornival, 1996 BWP) is a proven Grand Prix sire — winner of the Global Champions Tour São Paulo in 2007 with Hubert Bourdy, then international career with Jonella Ligresti. Multiple of his offspring have reached 1.50m+ international level. He's known for passing on temperament, supple movement, and a powerful jumping technique.
+          <br><br>
+          <strong>Verdi TN</strong> (Quidam de Revel × Landgraf I, 2002 KWPN) is one of the most decorated sport stallions of the past 20 years — Olympic team silver London 2012, World Cup and European team golds 2014–2015 with Maikel van der Vleuten, multiple 5* GP wins (Madrid, Doha, Verona, Lyon), 1.4m+ euro winnings in 2018 alone. Sire of 150+ international horses at GP. Got KWPN preferent status in 2018, KWPN Horse of the Year 2019.
+          <br><br>
+          <strong>Granddam Romantika S</strong> traces to Holstein mareline 890 — established Holsteiner family. Three generations of serious jumping blood with no holes.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Important Note on the Data</h4>
+        <div class="flag-box">
+          <strong>Sex says "gelding" on Hippomundo, but Rimondo says "stallion."</strong> The two databases conflict. Confirm directly with the seller — this matters for Ayah's eligibility (juniors are typically not allowed to ride stallions in show jumping). The FEI passport is definitive; ask to see it.
+        </div>
+        <p style="margin-top:10px; font-size:13px; color:var(--ink-soft);">
+          Detailed competition placings are paywalled on Rimondo (Pro tier) and Hippomundo. The €11,369 of <em>international</em> prize money confirms FEI-level competition exposure but indicates this is a working sport horse at modest international levels rather than a major prize-winner. Ask the seller for the full FEI competition history printout — it's free for them to generate from their FEI dashboard.
+        </p>
+      </div>
+
+      <div class="horse-section">
+        <h4>My Read</h4>
+        <div class="read-box">
+          <strong>This is a fundamentally different horse from what I had on file before — apologies for the earlier confusion.</strong> A 12-year-old KWPN gelding (or stallion — to be confirmed) by Toulon × Verdi TN, born in the Netherlands, sitting in mid-prime sport years. Pedigree is high-quality without being auction-trophy expensive. The €11,369 international winnings tells me this is a horse that's been to FEI shows but not won them — competent, mid-pack at international level, which often translates to a great amateur/young-rider step-up because the horse knows the job without being so sharp it punishes mistakes.
+          <br><br>
+          At 12, the horizon is good — typically 4-6 productive sport years left before maintenance becomes a real factor. That's enough runway for a young rider to take a horse from current level all the way through their development.
+        </div>
+      </div>
+
+      <div class="horse-section">
+        <h4>Questions for the Seller</h4>
+        <ol class="q-list">
+          <li><strong>Sex</strong> — gelding or stallion? Confirm from the passport (databases conflict)</li>
+          <li>Full FEI / national competition record · highest height shown</li>
+          <li>What classes and shows in the last 12 months?</li>
+          <li>Who has been riding him in competition?</li>
+          <li>Why selling now, at 12?</li>
+          <li>Vet history, X-rays</li>
+          <li>Asking price</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- HORSE 4 (Roxette HT) removed by request -->
+
+  <!-- HORSE 8 (Hilton de la Vie) removed by request -->
+
+  <!-- HORSE 10 (Waseem 2 / Belgium) removed by request -->
+
+</section>
+
+<!-- ============ SCORECARD ============ -->
+<section class="panel" id="scorecard">
+  <div class="cover" style="text-align:left; padding:0 0 24px; border-bottom:none;">
+    <div class="cover-eyebrow">Live Scoring</div>
+    <h1 style="font-size:32px;">Scorecard</h1>
+    <div class="cover-sub" style="margin-left:0;">Score each horse out of 5 stars across four dimensions while you're at the barn. Use the notes field for anything specific. Saves automatically to this device — even offline.</div>
+  </div>
+
+  <div class="score-card" id="scoreCard"></div>
+
+  <div class="save-bar">Saved automatically · Reload-safe · Tap a horse name to jump to its profile</div>
+</section>
+
+<!-- ============ NOTES & EDITS ============ -->
+<section class="panel" id="notes">
+  <div class="cover" style="text-align:left; padding:0 0 24px; border-bottom:none;">
+    <div class="cover-eyebrow">Edits & Observations</div>
+    <h1 style="font-size:32px;">Notes</h1>
+    <div class="cover-sub" style="margin-left:0;">A workshop. Type changes to any horse, observations from the visit, or anything else you want in v2 of the dossier. When ready, tap <strong>Copy All</strong> and paste it into our chat — I'll rebuild the file with everything applied.</div>
+  </div>
+
+  <div class="hint-card">
+    <h4>How this works</h4>
+    <p>Saves automatically to your phone — works offline, survives reload. Each note auto-tags with timestamp and horse. Use it to capture: corrections to the data I have wrong, things you want renamed/removed, observations from your visit, vet feedback, prices, anything.</p>
+    <p style="margin-top:8px;"><strong>Why no live chatbot:</strong> embedding one would require my API key inside this file, which anyone could extract and use. The notes-then-paste flow is more secure and works the same way.</p>
+  </div>
+
+  <div class="score-card" style="margin-bottom:14px;">
+    <h4 style="font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 14px; font-weight:600; padding-bottom:10px; border-bottom:1px solid var(--line-soft);">Add a note</h4>
+    <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+      <select id="noteHorse" class="score-note" style="height:38px;">
+        <option value="general">General · trip-wide</option>
+        <option value="drogo">Drogo M-T</option>
+        <option value="chaconlina">Chaconlina</option>
+        <option value="dacantos">Dacantos Daylight</option>
+        <option value="bailerys">Bailerys FZ</option>
+        <option value="kalvary">Kalvary</option>
+        <option value="charimo">Charimo</option>
+        <option value="jericho">Jericho S</option>
+        <option value="logistics">Logistics · flights/hotels</option>
+        <option value="ayah">Ayah's profile</option>
+      </select>
+      <select id="noteKind" class="score-note" style="height:38px;">
+        <option value="correction">Correction · data is wrong</option>
+        <option value="addition">Addition · new info</option>
+        <option value="removal">Removal · take this out</option>
+        <option value="observation">Observation · from the visit</option>
+        <option value="question">Question · for next round</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea id="noteText" class="score-note" style="min-height:90px;" placeholder="Type your note here..."></textarea>
+      <button id="noteAdd" style="background:var(--accent); color:white; border:none; padding:12px; border-radius:3px; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; font-weight:600;">Save Note</button>
+    </div>
+  </div>
+
+  <div id="notesLog"></div>
+
+  <div style="display:flex; gap:8px; margin-top:14px;">
+    <button id="copyAll" style="flex:1; background:var(--ink); color:white; border:none; padding:14px; border-radius:3px; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; font-weight:600;">📋 Copy All Notes</button>
+    <button id="clearAll" style="background:transparent; color:var(--ink-faint); border:1px solid var(--line); padding:14px 16px; border-radius:3px; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer;">Clear</button>
+  </div>
+
+  <div id="copyMsg" style="display:none; margin-top:10px; padding:10px; background:#e0e8d8; color:#3a5025; border-radius:3px; font-family:var(--mono); font-size:11px; text-align:center; letter-spacing:0.05em;">✓ Copied — paste into chat with Claude</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <em>Horse Trial Trip · v1</em><br>
+  Confidential — for personal use only<br>
+  Built 10 May 2026
+</footer>
+
+<script>
+  // ============ TAB SWITCHING ============
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function showPanel(id) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.panel === id));
+    panels.forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => showPanel(tab.dataset.panel));
+  });
+
+  // Cross-panel jumps from Overview "stop rows"
+  document.querySelectorAll('a[data-jump]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = a.getAttribute('href'); // e.g. #h-drogo
+      const dest = a.dataset.jump;
+      showPanel(dest);
+      setTimeout(() => {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    });
+  });
+
+  // ============ SCORECARD ============
+  const horses = [
+    { id: 'drogo',      name: 'Drogo M-T',         loc: 'Wuppertal · Day 1' },
+    { id: 'chaconlina', name: 'Chaconlina',        loc: 'Sundern · Day 1' },
+    { id: 'dacantos',   name: 'Dacantos Daylight', loc: 'Essen · Day 1' },
+    { id: 'bailerys',   name: 'Bailerys FZ',       loc: 'Bergamo · Day 2' },
+    { id: 'kalvary',    name: 'Kalvary',           loc: 'Milan · Day 2' },
+    { id: 'charimo',    name: 'Charimo',           loc: 'Borne · Day 3' },
+    { id: 'jericho',    name: 'Jericho S',         loc: 'Harderwijk · Day 3' }
+  ];
+  const dimensions = [
+    { key: 'overall', label: 'Overall' }
+  ];
+
+  function loadScores() {
+    try { return JSON.parse(localStorage.getItem('horseScores') || '{}'); } catch { return {}; }
+  }
+  function saveScores(s) {
+    localStorage.setItem('horseScores', JSON.stringify(s));
+  }
+
+  let scores = loadScores();
+
+  function renderScorecard() {
+    const card = document.getElementById('scoreCard');
+    card.innerHTML = horses.map(h => {
+      const sc = scores[h.id] || {};
+      const star = (n) => {
+        const on = (sc.overall || 0) >= n ? 'on' : '';
+        return `<button class="star ${on}" data-h="${h.id}" data-v="${n}">★</button>`;
+      };
+      return `
+        <div class="score-row">
+          <div>
+            <div class="score-name">${h.name}<small>${h.loc}</small></div>
+            <textarea class="score-note" data-h="${h.id}" placeholder="Notes — height jumped, ridability, vet flag, gut feel...">${sc.note || ''}</textarea>
+          </div>
+          <div class="stars">${[1,2,3,4,5].map(star).join('')}</div>
+        </div>
+      `;
+    }).join('');
+
+    card.querySelectorAll('.star').forEach(s => {
+      s.addEventListener('click', () => {
+        const h = s.dataset.h, v = parseInt(s.dataset.v, 10);
+        scores[h] = scores[h] || {};
+        // Toggle off if clicking the same value already set
+        scores[h].overall = scores[h].overall === v ? 0 : v;
+        saveScores(scores);
+        renderScorecard();
+      });
+    });
+
+    card.querySelectorAll('.score-note').forEach(t => {
+      t.addEventListener('input', () => {
+        const h = t.dataset.h;
+        scores[h] = scores[h] || {};
+        scores[h].note = t.value;
+        saveScores(scores);
+      });
+    });
+  }
+  renderScorecard();
+
+  // ============ NOTES SYSTEM ============
+  function loadNotes() {
+    try { return JSON.parse(localStorage.getItem('horseNotes') || '[]'); } catch { return []; }
+  }
+  function saveNotes(n) {
+    localStorage.setItem('horseNotes', JSON.stringify(n));
+  }
+  let notes = loadNotes();
+
+  const horseLabels = {
+    'general': 'General',
+    'drogo': 'Drogo M-T',
+    'chaconlina': 'Chaconlina',
+    'dacantos': 'Dacantos Daylight',
+    'bailerys': 'Bailerys FZ',
+    'kalvary': 'Kalvary',
+    'charimo': 'Charimo',
+    'jericho': 'Jericho S',
+    'logistics': 'Logistics',
+    'ayah': "Ayah's profile"
+  };
+  const kindLabels = {
+    'correction': '✎ CORRECTION',
+    'addition':   '+ ADDITION',
+    'removal':    '✗ REMOVAL',
+    'observation': '◉ OBSERVATION',
+    'question':   '? QUESTION',
+    'other':      '— OTHER'
+  };
+
+  function renderNotes() {
+    const log = document.getElementById('notesLog');
+    if (!log) return;
+    if (!notes.length) {
+      log.innerHTML = '<div style="text-align:center; padding:30px 20px; color:var(--ink-faint); font-size:13px; font-family:var(--mono); letter-spacing:0.05em;">No notes yet</div>';
+      return;
+    }
+    log.innerHTML = notes.slice().reverse().map((n, idx) => {
+      const realIdx = notes.length - 1 - idx;
+      return `
+        <div class="score-card" style="margin-bottom:10px; padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px;">
+            <div>
+              <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.1em; color:var(--accent); font-weight:600;">${kindLabels[n.kind] || ''}</span>
+              <span style="font-family:var(--serif); font-size:15px; margin-left:8px; font-weight:500;">${horseLabels[n.horse] || n.horse}</span>
+            </div>
+            <button data-del="${realIdx}" style="background:none; border:none; color:var(--ink-faint); cursor:pointer; font-size:18px; padding:0 4px; line-height:1;">×</button>
+          </div>
+          <div style="font-size:13.5px; color:var(--ink); white-space:pre-wrap; line-height:1.55;">${escapeHtml(n.text)}</div>
+          <div style="font-family:var(--mono); font-size:9px; color:var(--ink-faint); margin-top:8px; letter-spacing:0.05em;">${n.time}</div>
+        </div>
+      `;
+    }).join('');
+
+    log.querySelectorAll('button[data-del]').forEach(b => {
+      b.addEventListener('click', () => {
+        const i = parseInt(b.dataset.del, 10);
+        notes.splice(i, 1);
+        saveNotes(notes);
+        renderNotes();
+      });
+    });
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  const noteAddBtn = document.getElementById('noteAdd');
+  if (noteAddBtn) {
+    noteAddBtn.addEventListener('click', () => {
+      const text = document.getElementById('noteText').value.trim();
+      if (!text) return;
+      const horse = document.getElementById('noteHorse').value;
+      const kind = document.getElementById('noteKind').value;
+      const time = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      notes.push({ horse, kind, text, time });
+      saveNotes(notes);
+      document.getElementById('noteText').value = '';
+      renderNotes();
+    });
+  }
+
+  const copyAllBtn = document.getElementById('copyAll');
+  if (copyAllBtn) {
+    copyAllBtn.addEventListener('click', () => {
+      if (!notes.length) {
+        alert('No notes to copy yet');
+        return;
+      }
+      const formatted = `Edits for v2 of the dossier (${notes.length} item${notes.length !== 1 ? 's' : ''}):\n\n` +
+        notes.map((n, i) => `${i+1}. [${kindLabels[n.kind]}] ${horseLabels[n.horse]} (${n.time})\n   ${n.text}`).join('\n\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formatted).then(() => {
+          const msg = document.getElementById('copyMsg');
+          msg.style.display = 'block';
+          setTimeout(() => { msg.style.display = 'none'; }, 3500);
+        }).catch(() => fallbackCopy(formatted));
+      } else {
+        fallbackCopy(formatted);
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    const msg = document.getElementById('copyMsg');
+    if (msg) {
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3500);
+    }
+  }
+
+  const clearAllBtn = document.getElementById('clearAll');
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+      if (!notes.length) return;
+      if (confirm(`Clear all ${notes.length} notes? This cannot be undone.`)) {
+        notes = [];
+        saveNotes(notes);
+        renderNotes();
+      }
+    });
+  }
+
+  renderNotes();
+</script>
+</body>
+</html>
